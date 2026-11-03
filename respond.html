@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Have your say — Oak Glade &amp; Cuddington Glade</title>
+<meta name="description" content="Write your own response to the Epsom &amp; Ewell Local Plan Main Modifications consultation. Closes 14 December 2026.">
+<meta name="theme-color" content="#3F5D45">
+<style>
+  :root{
+    --ink:#2E3532; --green:#3F5D45; --rule:#C6CFC6; --muted:#6B736E;
+    --pale:#EDF2EC; --grey:#F5F6F4; --accent:#8A4B3C; --amber:#B08900;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; background:#fff; color:var(--ink);
+    font:400 17px/1.65 Georgia,'Times New Roman',serif}
+  .wrap{max-width:42rem; margin:0 auto; padding:1.5rem 1.15rem 4rem}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+
+  header{text-align:center}
+  .leaf{width:38px; display:block; margin:.4rem auto .9rem}
+  .eyebrow{font:700 .7rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--green); margin:0 0 .55rem}
+  h1{font-size:1.7rem; line-height:1.18; margin:0 0 .45rem}
+  .sub{color:var(--muted); font-style:italic; margin:0}
+
+  hr{border:0; border-top:1px solid var(--rule); margin:1.6rem 0}
+  h2{font-size:1.18rem; margin:2rem 0 .6rem; padding-bottom:.3rem;
+    border-bottom:1px solid var(--rule)}
+  h3{font-size:1rem; margin:1.4rem 0 .4rem; color:var(--green)}
+  p{margin:0 0 .95rem}
+  ul{margin:0 0 1rem; padding-left:1.15rem}
+  li{margin-bottom:.45rem}
+
+  .box{background:var(--pale); border-left:4px solid var(--green);
+    padding:.95rem 1rem; margin:1.2rem 0}
+  .box p:last-child{margin-bottom:0}
+  .box.warm{background:#FAF3F0; border-left-color:var(--accent)}
+  .act{background:#FFF8E4; border:2px solid var(--amber); border-left-width:6px;
+    padding:1rem 1.05rem; margin:1.3rem 0}
+  .act p:last-child{margin-bottom:0}
+  .lbl{font:700 .7rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    letter-spacing:.14em; text-transform:uppercase; color:#7A5F00;
+    display:block; margin-bottom:.5rem}
+
+  .step{counter-increment:st; margin:2.2rem 0 0}
+  .step > h2::before{content:counter(st) ". "; color:var(--green)}
+  body{counter-reset:st}
+
+  label{display:block; font:600 .9rem/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    margin:.9rem 0 .3rem}
+  .hint{font:400 .85rem/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--muted); margin:.1rem 0 .4rem}
+  input[type=text], input[type=email], select, textarea{
+    width:100%; font:400 1rem/1.5 Georgia,serif; color:var(--ink);
+    padding:.6rem .7rem; border:1px solid var(--rule); border-radius:5px;
+    background:#fff}
+  textarea{min-height:6.5rem; resize:vertical}
+  input:focus, select:focus, textarea:focus{outline:2px solid var(--green); outline-offset:1px}
+  select{appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--green) 50%),linear-gradient(135deg,var(--green) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 1.15rem, calc(100% - 13px) 1.15rem;
+    background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-right:2.2rem}
+
+  button{font:600 1rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    padding:.8rem 1.2rem; border-radius:6px; border:1px solid var(--green);
+    background:var(--green); color:#fff; cursor:pointer; margin:.4rem .4rem .4rem 0}
+  button.ghost{background:#fff; color:var(--green)}
+  button:disabled{opacity:.45; cursor:not-allowed}
+
+  .q{border-left:3px solid var(--rule); padding-left:.9rem; margin:1.3rem 0}
+  .q.on{border-left-color:var(--green)}
+  .tag{display:inline-block; font:700 .64rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--green);
+    padding:.3rem .45rem; border-radius:3px; margin-bottom:.5rem}
+  .tag.alt{background:#7A5F00}
+
+  #out{white-space:pre-wrap; font:400 .92rem/1.6 Georgia,serif; background:var(--grey);
+    border:1px solid var(--rule); border-radius:6px; padding:1rem; margin:1rem 0}
+  .hide{display:none}
+  .tiny{font-size:.82rem; color:var(--muted)}
+  footer{margin-top:2.6rem; padding-top:1.1rem; border-top:1px solid var(--rule);
+    font-size:.87rem; color:var(--muted)}
+  footer a{color:var(--green)}
+  .count{font:400 .8rem/1 -apple-system,sans-serif; color:var(--muted); float:right}
+
+  /* background / explainer */
+  .bg{margin:1.6rem 0 2rem}
+  .bg h2{margin-bottom:.5rem}
+  details.ex{border:1px solid var(--rule); border-radius:6px; margin:.55rem 0; background:#fff}
+  details.ex[open]{background:var(--grey)}
+  details.ex > summary{
+    cursor:pointer; list-style:none; padding:.72rem .9rem;
+    font:600 .95rem/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--green); display:flex; align-items:baseline; gap:.5rem}
+  details.ex > summary::-webkit-details-marker{display:none}
+  details.ex > summary::before{content:'+'; font-weight:700; width:.9rem; flex:none}
+  details.ex[open] > summary::before{content:'\2013'}
+  details.ex .bd{padding:0 .9rem .9rem; font-size:.95rem}
+  details.ex .bd p:last-child{margin-bottom:0}
+  details.ex .bd ul{margin-bottom:.7rem}
+  .sites{width:100%; border-collapse:collapse; margin:.2rem 0 .9rem; font-size:.9rem}
+  .sites th{text-align:left; padding:.45rem .55rem; background:var(--green); color:#fff;
+    font:700 .72rem/1.3 -apple-system,sans-serif; letter-spacing:.05em; text-transform:uppercase}
+  .sites td{padding:.5rem .55rem; border-bottom:1px solid var(--rule); vertical-align:top}
+  .sites tr:last-child td{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg class="leaf" viewBox="0 0 320 460" aria-hidden="true" fill="none"
+       stroke="#3F5D45" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="9" d="M160 44C150 62 140 74 128 80 106 90 96 78 84 84c-10 5-6 20 8 28 16 9 34 6 42 16 7 9-2 20-18 22-20 2-36-8-48 0-11 7-5 24 12 32 18 8 40 2 50 12 9 9-1 22-18 26-20 5-38-4-49 6-10 9-2 26 16 33 19 8 43 1 54 11 9 9 0 22-15 28-17 7-34 2-42 12-8 10 2 24 20 30 20 7 42 1 52 11 7 7 8 21 12 41 4-20 5-34 12-41 10-10 32-4 52-11 18-6 28-20 20-30-8-10-25-5-42-12-15-6-24-19-15-28 11-10 35-3 54-11 18-7 26-24 16-33-11-10-29-1-49-6-17-4-27-17-18-26 10-10 32-4 50-12 17-8 23-25 12-32-12-8-28 2-48 0-16-2-25-13-18-22 8-10 26-7 42-16 14-8 18-23 8-28-12-6-22 6-44-4-12-6-22-18-32-36Z"/>
+    <path stroke-width="6" d="M160 60v332"/>
+    <path stroke-width="8" d="M160 392c0 14-2 26-6 38"/>
+  </svg>
+  <p class="eyebrow">Epsom &amp; Ewell Local Plan</p>
+  <h1>Have your say</h1>
+  <p class="sub">Write your own response in about ten minutes</p>
+</header>
+
+<hr>
+
+<div class="act">
+  <span class="lbl">Closes Monday 14 December 2026</span>
+  <p>This tool helps you write <strong>your own</strong> response and gives you a file to send.
+  It does not write it for you — the words are yours, which is exactly what gives them weight.</p>
+  <p class="tiny" style="margin-top:.6rem">Nothing you type is sent anywhere. It stays in this
+  browser until you download it.</p>
+</div>
+
+<!-- ------------------------------------------------------- BACKGROUND -->
+<div class="bg">
+<h2>What this is about</h2>
+
+<p>Epsom &amp; Ewell is preparing a new Local Plan, which sets where building can happen in the
+borough up to 2040. An independent government Inspector is examining whether it is sound. She has
+asked the Council to make a list of changes, called <strong>Main Modifications</strong>, and the
+Council is now consulting on them. Two of those changes concern the land either side of us.</p>
+
+<table class="sites">
+  <tr><th>Change</th><th>What it would do</th></tr>
+  <tr><td><strong>MM56</strong><br>Policy SA48</td>
+      <td>Take the care home site at Cuddington Glade (0.52 ha) out of the Green Belt and allocate
+      it for a care home of <strong>at least 70 bedrooms</strong>, with access from Cherry Tree
+      Lane. There is already a planning application for this, which has not yet been decided.</td></tr>
+  <tr><td><strong>MM57</strong><br>Policy SA49</td>
+      <td>Take the land off Cuddington Glade (1.11 ha) out of the Green Belt and allocate it for a
+      <strong>minimum of 45 homes</strong>, with access from Cuddington Glade.</td></tr>
+</table>
+
+<p>Anyone can respond, and every response has to be read by the Inspector. It closes on
+<strong>Monday 14 December</strong>.</p>
+
+<details class="ex">
+  <summary>What the Inspector is actually deciding</summary>
+  <div class="bd">
+  <p>She is not deciding whether the proposals are popular, or whether they are a good idea. She
+  is deciding whether the plan is <strong>sound</strong>, which has four specific meanings:</p>
+  <ul>
+    <li><strong>Positively prepared</strong> — does it meet the area's needs?</li>
+    <li><strong>Justified</strong> — is it a reasonable choice, given the evidence and the
+    alternatives?</li>
+    <li><strong>Effective</strong> — will it actually work, and can it be delivered?</li>
+    <li><strong>Consistent with national policy</strong> — does it follow the rules government
+    sets?</li>
+  </ul>
+  <p>A response that shows a modification fails one of those four carries weight. "We object"
+  does not. You do not have to name a test — if you describe something that would not work in
+  practice, that is the <em>effective</em> test, whether you label it or not.</p>
+  </div>
+</details>
+
+<details class="ex">
+  <summary>What is in scope, and what is not</summary>
+  <div class="bd">
+  <p>This consultation is only about the proposed modifications. The Council's report puts it
+  plainly: representations can be made <em>"only on the proposed Main Modifications to the Local
+  Plan, not the Plan as submitted"</em>.</p>
+  <p>So a response about MM56 or MM57 is in scope. A general objection to building on the Green
+  Belt, or a comment about a different site, is not, and may be set aside without reaching the
+  Inspector. Begin by naming which modification you are writing about — this tool does that for
+  you.</p>
+  </div>
+</details>
+
+<details class="ex">
+  <summary>Why your own observations are the useful part</summary>
+  <div class="bd">
+  <p>The Inspector has the plan, the maps and the Council's evidence. What she does not have is
+  any account of how these places actually work. Nobody has walked the estate road at eight in
+  the morning, or watched a delivery lorry try to turn, or stood in your garden.</p>
+  <p>That is not a soft point. The test of whether an allocation is <em>effective</em> is whether
+  it can be delivered and will function — and a resident who describes what happens when two cars
+  meet on the estate road is giving evidence on exactly that question.</p>
+  <p>Specific beats general every time. "The road is narrow" is weak. "There is one passing place
+  between the entrance and number 12, and when the refuse lorry comes on a Tuesday the cars behind
+  it reverse back onto Cherry Tree Lane" is evidence.</p>
+  </div>
+</details>
+
+<details class="ex">
+  <summary>A few practical things worth knowing</summary>
+  <div class="bd">
+  <ul>
+    <li><strong>Responses are public.</strong> Your name and your comments are published.
+    Anonymous responses cannot be accepted. Your address and email are not published.</li>
+    <li><strong>Say everything now.</strong> The Council's form warns that you should not assume
+    there will be another opportunity. After this stage, further submissions can only be made if
+    the Inspector invites them.</li>
+    <li><strong>Numbers matter less than you would think.</strong> A hundred identical emails
+    count for very little. Twenty people each describing something they have seen count for a
+    great deal.</li>
+    <li><strong>If you want to speak at a hearing,</strong> ticking the box on the form is not
+    enough — you must also write separately to the Programme Officer, Charlotte Glancy of Banks
+    Solutions, at <a href="mailto:bankssolutionsuk@gmail.com">bankssolutionsuk@gmail.com</a>,
+    before the consultation closes.</li>
+  </ul>
+  </div>
+</details>
+
+<details class="ex">
+  <summary>Where this fits, and what we are not doing</summary>
+  <div class="bd">
+  <p>This page exists so that residents can respond in their own words, with their own knowledge.
+  It is not a petition and it is not a campaign. We are not asking you to sign anything, to agree
+  with us, or to take a view on any councillor or party. Several of the points worth making cut
+  across how anyone might vote.</p>
+  <p>If, having read the background, you think the allocations are reasonable, that is a
+  legitimate response and you are as entitled to make it as anyone else.</p>
+  </div>
+</details>
+</div>
+
+<div class="box">
+  <p><strong>Would you rather do this on paper?</strong> There is a printable version with the
+  same background and the same questions, and space to write your answers by hand.
+  <a href="Writing_Your_Response.pdf">Download the paper version (PDF)</a>. Printed copies are
+  available — ask, and one will be put through your door.</p>
+</div>
+
+<div class="box">
+  <p><strong>Please don't repeat our arguments.</strong> Oak Glade and Cuddington Glade Management
+  are submitting the technical and legal case — the housing figures, the Sustainability Appraisal,
+  the access rights. The Inspector will have all of it.</p>
+  <p>What she will not have is what you know: what you can see, what you hear, how the road
+  actually works. That is the one thing nobody can submit on your behalf.</p>
+</div>
+
+<!-- ------------------------------------------------------------ STEP 1 -->
+<div class="step">
+<h2>Your details</h2>
+<p class="hint">Anonymous responses cannot be accepted. The Council publishes your name, but not
+your address or email.</p>
+
+<label for="nm">Full name</label>
+<input type="text" id="nm" autocomplete="name">
+
+<label for="ad">Address</label>
+<input type="text" id="ad" autocomplete="street-address" placeholder="e.g. 7 Oak Glade, Epsom">
+
+<label for="pc">Postcode</label>
+<input type="text" id="pc" autocomplete="postal-code">
+
+<label for="em">Email</label>
+<input type="email" id="em" autocomplete="email">
+</div>
+
+<!-- ------------------------------------------------------------ STEP 2 -->
+<div class="step">
+<h2>Where you live</h2>
+<p class="hint">This decides which questions you are asked. Different houses are affected in
+different ways, and a response about what affects <em>you</em> is worth far more than a general one.</p>
+
+<label for="road">Road</label>
+<select id="road">
+  <option value="">Please choose…</option>
+  <option value="og">Oak Glade</option>
+  <option value="cg">Cuddington Glade</option>
+  <option value="other">Elsewhere on the Horton estate (Manor Park and nearby)</option>
+</select>
+
+<div id="numwrap" class="hide">
+  <label for="num">House number</label>
+  <select id="num"></select>
+</div>
+</div>
+
+<!-- ------------------------------------------------------------ STEP 3 -->
+<div class="step" id="qstep">
+<h2>What you know</h2>
+<p class="hint">Answer only the ones you can answer from your own experience. Leave the rest
+blank — three real answers beat eight vague ones. There is no right length; two or three
+sentences each is plenty.</p>
+<div id="questions"><p class="tiny">Choose your road above to see your questions.</p></div>
+</div>
+
+<!-- ------------------------------------------------------------ STEP 4 -->
+<div class="step">
+<h2>What you want to happen</h2>
+<p class="hint">The Council requires every response to say what change is needed. Choose the one
+that reflects your view.</p>
+<label for="remedy">The change I am asking for</label>
+<select id="remedy">
+  <option value="delete">The allocation should be deleted from the plan</option>
+  <option value="modify">The allocation should be changed so the problems I describe are addressed</option>
+  <option value="assess">The evidence should be properly assessed before the allocation is confirmed</option>
+</select>
+</div>
+
+<!-- ------------------------------------------------------------ STEP 5 -->
+<div class="step">
+<h2>Your response</h2>
+<button id="build">Create my response</button>
+<button id="copy" class="ghost hide">Copy to clipboard</button>
+<button id="dl" class="ghost hide">Download for Word</button>
+<div id="out" class="hide"></div>
+
+<div id="sendbox" class="act hide">
+  <span class="lbl">Now send it</span>
+  <p>Email it to <strong>localplan@epsom-ewell.gov.uk</strong> — attach the file, or paste the
+  text straight into the email. Put <strong>Main Modifications consultation</strong> in the
+  subject line.</p>
+  <p>Or post it to Planning Policy, Epsom &amp; Ewell Borough Council, Town Hall, The Parade,
+  Epsom, Surrey, KT18 5BY.</p>
+  <p><strong>It must arrive by 23:59 on Monday 14 December 2026.</strong></p>
+</div>
+</div>
+
+<!-- ------------------------------------------------------------ STEP 6 -->
+<div class="step" id="regstep">
+<h2>Let us know (optional)</h2>
+<p>If you tell us you have responded, we know who still needs a nudge — and we can make sure our
+own submission doesn't repeat what you have already said.</p>
+
+<label for="rname">Name</label>
+<input type="text" id="rname">
+<label for="rhouse">House number and road</label>
+<input type="text" id="rhouse">
+<label style="font-weight:400;margin-top:.8rem">
+  <input type="checkbox" id="rcopy" style="width:auto;margin-right:.4rem">
+  You're welcome to keep a copy of what I wrote
+</label>
+<button id="reg" style="margin-top:.9rem">Tell us I've responded</button>
+<p id="regmsg" class="tiny hide"></p>
+
+<p class="tiny" style="margin-top:1rem"><strong>What we do with this.</strong> Oak Glade
+Management Limited holds it only to track who has responded and to avoid duplicating points in
+our own submission. We do not share it with anyone. We delete it once the Inspector has reported.
+To have it removed sooner, email juliandowning@gmail.com.</p>
+</div>
+
+<footer>
+  <p>Prepared by Oak Glade Management Limited with Cuddington Glade Management Limited.
+  Questions — <a href="mailto:juliandowning@gmail.com">juliandowning@gmail.com</a></p>
+  <p class="tiny">This page helps you write your own representation. It is not legal or planning
+  advice, and the views you submit are your own.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ---- where the optional "I've responded" register posts to. --------
+  // Leave as null and the button simply confirms locally without sending.
+  // Set to a form endpoint URL (Formspree, Google Form, etc.) to collect.
+  var REGISTER_ENDPOINT = null;   // <<< WIRE UP HERE
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  // ------------------------------------------------- question bank ----
+  // Each topic: which modification it belongs to, a heading for the
+  // assembled response, and the questions put to the resident.
+  var TOPICS = {
+    careHome: { mm:'MM56', test:'Effective',
+      title:'The care home site, seen from my home',
+      qs:[
+        ['What do you see from the back of your house at the moment?',
+         'The Inspector has never stood where you are standing.'],
+        ['The proposal is a three-storey building. What difference would that make to your outlook, your light or your privacy?',
+         ''],
+        ['How close is the site boundary to your garden or your windows?','']
+      ]},
+    accessRoad: { mm:'MM56', test:'Effective',
+      title:'The access road behind my garden',
+      qs:[
+        ['The care home access road would run behind or alongside your property. What is there now?',
+         'For example, a hedge, trees, a fence, open grass.'],
+        ['What would you expect to hear or see from that road, and at what times?',
+         'A care home runs 24 hours. Think about shift changes, deliveries, refuse collection and ambulances.'],
+        ['How close would the road come to your garden, your windows or your bedrooms?','']
+      ]},
+    careHomeCarPark: { mm:'MM56', test:'Effective',
+      title:'The car park behind my home',
+      qs:[
+        ['The care home car park would sit behind your house. What is on that land now?',''],
+        ['What would headlights, car doors and engines at the rear of your property mean, particularly in the evening and at night?',
+         ''],
+        ['How far is it from your windows?','']
+      ]},
+    staffSpaces: { mm:'MM56', test:'Effective',
+      title:'The eight parking spaces',
+      qs:[
+        ['The application proposes using eight existing spaces near you for care home staff. Who parks there now, and how full is it on a normal day?',
+         'This matters because the Council has not been told what those spaces are currently used for.'],
+        ['If eight spaces were taken for care home staff, where would the cars that use them now go?',''],
+        ['Care home shifts change several times a day, including at night. What would that mean where you live?','']
+      ]},
+    hor004: { mm:'MM57', test:'Effective',
+      title:'The land off Cuddington Glade, seen from my home',
+      qs:[
+        ['What is on that land at the moment, and what do you see from your home?',
+         'Trees, grass, wildlife, how people use it.'],
+        ['A minimum of 45 houses is proposed there. What difference would that make to what you see and hear?',''],
+        ['Do you or others use that land or the footpaths around it, and how?','']
+      ]},
+    hor004Parking: { mm:'MM57', test:'Effective',
+      title:'My parking and the land off Cuddington Glade',
+      qs:[
+        ['Your parking spaces face that land. How do you use them, and how much room is there?',''],
+        ['Policy SA49 says the access must not cause the loss of any existing parking. From what you can see, where could an access actually go?',
+         'You know this ground better than anyone who has only seen a plan.']
+      ]},
+    cherryTree: { mm:'MM56', test:'Effective',
+      title:'Cherry Tree Lane',
+      qs:[
+        ['Your home faces Cherry Tree Lane, where the care home access would be. What is traffic like there now, and at what times?',''],
+        ['What happens at the junction already — parking, visibility, pedestrians, speed?','']
+      ]},
+    estateRoad: { mm:'both', test:'Effective',
+      title:'The estate road',
+      qs:[
+        ['What happens when two cars meet on the estate road?',
+         'Be specific. Does someone reverse? Is there a passing place? How long does it take?'],
+        ['Where do visitors, deliveries and tradespeople actually park?',''],
+        ['How does a refuse lorry, a delivery van or an ambulance get in and out?',
+         'If you have seen one struggle, say so and say when.'],
+        ['What is it like at school drop-off and pick-up?',''],
+        ['Anything else about how the road works that someone reading a plan would not know?','']
+      ]},
+    wider: { mm:'both', test:'Justified',
+      title:'The wider Horton estate',
+      qs:[
+        ['How long have you lived on or near the Horton estate, and how has it changed in that time?',
+         'The plan proposes removing about 40% of the historic estate from the Green Belt. You have watched it happen.'],
+        ['These two sites are additional to everything already proposed across the estate. What is the combined effect, as you see it from where you live?',
+         'No published document assesses the sites together. Your account of the whole is evidence the Inspector does not otherwise have.'],
+        ['How do you and your family use Epsom Common, the footpaths and the open land around the estate?',''],
+        ['What is traffic like on the roads serving the estate, and when is it worst?','']
+      ]}
+  };
+
+  // -------------------------------------------- house -> topic map ----
+  // Derived from the site layout and from residents' own knowledge.
+  function topicsFor(road, n){
+    var t = [];
+    if (road === 'og'){
+      if (n>=1 && n<=5)   t.push('careHome');
+      if ((n>=1 && n<=4) || n===15 || n===1 || n===5) t.push('accessRoad');
+      if (n>=5 && n<=7)   t.push('cherryTree');
+      if (n>=8 && n<=10)  t.push('staffSpaces');
+      if (n>=9 && n<=11)  t.push('hor004');
+      if (n>=11 && n<=15) t.push('hor004Parking');
+      if (n>=12 && n<=15) t.push('careHomeCarPark');
+      t.push('estateRoad');
+    } else if (road === 'cg'){
+      if (n>=3 && n<=6)   t.push('hor004');
+      t.push('estateRoad');
+    } else {
+      t.push('wider');
+    }
+    // de-duplicate, preserve order
+    return t.filter(function(v,i){ return t.indexOf(v)===i; });
+  }
+
+  // ------------------------------------------------------ build UI ----
+  var roadSel = $('road'), numSel = $('num'), numWrap = $('numwrap');
+
+  roadSel.addEventListener('change', function(){
+    var r = roadSel.value;
+    numSel.innerHTML = '';
+    if (r === 'og' || r === 'cg'){
+      var max = (r === 'og') ? 15 : 13;
+      var o0 = document.createElement('option');
+      o0.value = ''; o0.textContent = 'Please choose…';
+      numSel.appendChild(o0);
+      for (var i=1; i<=max; i++){
+        var o = document.createElement('option');
+        o.value = String(i); o.textContent = String(i);
+        numSel.appendChild(o);
+      }
+      numWrap.classList.remove('hide');
+      renderQuestions([]);
+    } else if (r === 'other'){
+      numWrap.classList.add('hide');
+      renderQuestions(topicsFor('other', 0));
+    } else {
+      numWrap.classList.add('hide');
+      renderQuestions([]);
+    }
+  });
+
+  numSel.addEventListener('change', function(){
+    var n = parseInt(numSel.value, 10);
+    renderQuestions(isNaN(n) ? [] : topicsFor(roadSel.value, n));
+  });
+
+  var active = [];
+
+  function renderQuestions(topics){
+    active = topics;
+    var host = $('questions');
+    host.innerHTML = '';
+    if (!topics.length){
+      host.innerHTML = '<p class="tiny">Choose your road and house number above to see your questions.</p>';
+      return;
+    }
+    topics.forEach(function(key){
+      var T = TOPICS[key];
+      var wrap = document.createElement('div');
+      wrap.className = 'q on';
+      var tag = document.createElement('span');
+      tag.className = 'tag' + (T.mm === 'MM57' ? ' alt' : '');
+      tag.textContent = (T.mm === 'both') ? 'MM56 and MM57' : T.mm;
+      wrap.appendChild(tag);
+      var h = document.createElement('h3');
+      h.textContent = T.title;
+      wrap.appendChild(h);
+      T.qs.forEach(function(q, i){
+        var lab = document.createElement('label');
+        lab.textContent = q[0];
+        lab.setAttribute('for', key + '_' + i);
+        wrap.appendChild(lab);
+        if (q[1]){
+          var hint = document.createElement('p');
+          hint.className = 'hint';
+          hint.textContent = q[1];
+          wrap.appendChild(hint);
+        }
+        var ta = document.createElement('textarea');
+        ta.id = key + '_' + i;
+        ta.setAttribute('data-topic', key);
+        ta.setAttribute('data-q', q[0]);
+        wrap.appendChild(ta);
+      });
+      host.appendChild(wrap);
+    });
+  }
+
+  // ------------------------------------------------------ assemble ----
+  var REMEDY = {
+    'MM56': {
+      'delete': 'MM56 should be deleted and Policy SA48 should not be included in the plan.',
+      'modify': 'MM56 should be modified so that the matters set out above are addressed before the allocation is confirmed.',
+      'assess': 'The evidence supporting MM56 should be assessed in respect of the matters set out above before the allocation is confirmed.'
+    },
+    'MM57': {
+      'delete': 'MM57 should be deleted and Policy SA49 should not be included in the plan.',
+      'modify': 'MM57 should be modified so that the matters set out above are addressed before the allocation is confirmed.',
+      'assess': 'The evidence supporting MM57 should be assessed in respect of the matters set out above before the allocation is confirmed.'
+    }
+  };
+
+  function collect(){
+    var byMM = { 'MM56': [], 'MM57': [] };
+    active.forEach(function(key){
+      var T = TOPICS[key];
+      var answers = [];
+      T.qs.forEach(function(q, i){
+        var el = document.getElementById(key + '_' + i);
+        if (el && el.value.trim()) answers.push({ q:q[0], a:el.value.trim() });
+      });
+      if (!answers.length) return;
+      var targets = (T.mm === 'both') ? ['MM56','MM57'] : [T.mm];
+      targets.forEach(function(mm){
+        byMM[mm].push({ title:T.title, test:T.test, answers:answers });
+      });
+    });
+    return byMM;
+  }
+
+  function buildText(){
+    var name = $('nm').value.trim(), addr = $('ad').value.trim();
+    var pc = $('pc').value.trim(), em = $('em').value.trim();
+    var remedy = $('remedy').value;
+    var byMM = collect();
+    var out = [];
+
+    out.push('REPRESENTATION ON THE PROPOSED MAIN MODIFICATIONS');
+    out.push('Epsom & Ewell Local Plan 2022–2040');
+    out.push('');
+    out.push('Name: ' + (name || '[your name]'));
+    out.push('Address: ' + (addr || '[your address]') + (pc ? ', ' + pc : ''));
+    out.push('Email: ' + (em || '[your email]'));
+    out.push('');
+
+    ['MM56','MM57'].forEach(function(mm){
+      var blocks = byMM[mm];
+      if (!blocks.length) return;
+      var policy = (mm === 'MM56')
+        ? 'MM56 — Policy SA48, Cuddington Glade (care home)'
+        : 'MM57 — Policy SA49, Land off Cuddington Glade';
+      var tests = blocks.map(function(b){ return b.test; })
+        .filter(function(v,i,a){ return a.indexOf(v)===i; }).join(' and ');
+
+      out.push('-----------------------------------------------------------');
+      out.push('MAIN MODIFICATION: ' + policy);
+      out.push('');
+      out.push('Do I consider this modification sound?  No');
+      out.push('Which test does it fail?  ' + tests);
+      out.push('');
+      out.push('WHY THE MODIFICATION IS UNSOUND');
+      out.push('');
+      blocks.forEach(function(b){
+        out.push(b.title);
+        b.answers.forEach(function(x){
+          out.push('');
+          out.push(x.q);
+          out.push(x.a);
+        });
+        out.push('');
+      });
+      out.push('THE CHANGE REQUIRED TO SECURE SOUNDNESS');
+      out.push('');
+      out.push(REMEDY[mm][remedy]);
+      out.push('');
+    });
+
+    if (!byMM.MM56.length && !byMM.MM57.length){
+      return null;
+    }
+    out.push('-----------------------------------------------------------');
+    out.push('This representation is made in my own words and describes my own');
+    out.push('experience of living here.');
+    return out.join('\n');
+  }
+
+  var built = '';
+
+  $('build').addEventListener('click', function(){
+    var txt = buildText();
+    if (!txt){
+      alert('Please answer at least one question before creating your response.');
+      return;
+    }
+    built = txt;
+    var o = $('out');
+    o.textContent = txt;
+    o.classList.remove('hide');
+    $('copy').classList.remove('hide');
+    $('dl').classList.remove('hide');
+    $('sendbox').classList.remove('hide');
+    o.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  $('copy').addEventListener('click', function(){
+    if (!built) return;
+    var done = function(){ $('copy').textContent = 'Copied';
+      setTimeout(function(){ $('copy').textContent = 'Copy to clipboard'; }, 2200); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(built).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = built; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  $('dl').addEventListener('click', function(){
+    if (!built) return;
+    var esc = built.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    var html = '<html xmlns:w="urn:schemas-microsoft-com:office:word"><head>'
+      + '<meta charset="utf-8"><title>Representation</title></head><body>'
+      + '<pre style="font-family:Calibri,sans-serif;font-size:11pt;white-space:pre-wrap">'
+      + esc + '</pre></body></html>';
+    var blob = new Blob(['﻿', html], { type:'application/msword' });
+    var a = document.createElement('a');
+    var who = ($('ad').value.trim() || 'representation').replace(/[^A-Za-z0-9]+/g,'-');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Main-Modifications-' + who + '.doc';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1500);
+  });
+
+  // ------------------------------------------------------ register ----
+  $('reg').addEventListener('click', function(){
+    var msg = $('regmsg');
+    var payload = {
+      name: $('rname').value.trim(),
+      house: $('rhouse').value.trim(),
+      sharedCopy: $('rcopy').checked,
+      text: $('rcopy').checked ? built : '',
+      at: new Date().toISOString()
+    };
+    if (!payload.name && !payload.house){
+      msg.textContent = 'Please add your name or house number first.';
+      msg.classList.remove('hide');
+      return;
+    }
+    if (!REGISTER_ENDPOINT){
+      msg.textContent = 'Thank you — noted. (Collection is not switched on yet; '
+        + 'please also let Julian know by email.)';
+      msg.classList.remove('hide');
+      return;
+    }
+    $('reg').disabled = true;
+    fetch(REGISTER_ENDPOINT, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      msg.textContent = r.ok ? 'Thank you — noted.'
+        : 'That did not go through. Please email juliandowning@gmail.com instead.';
+      msg.classList.remove('hide');
+      $('reg').disabled = false;
+    }).catch(function(){
+      msg.textContent = 'That did not go through. Please email juliandowning@gmail.com instead.';
+      msg.classList.remove('hide');
+      $('reg').disabled = false;
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
