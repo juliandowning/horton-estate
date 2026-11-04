@@ -242,9 +242,12 @@ Council is now consulting on them. Two of those changes concern the land either 
 </div>
 
 <div class="box">
-  <p><strong>Please don't repeat our arguments.</strong> Oak Glade and Cuddington Glade Management
-  are submitting the technical and legal case — the housing figures, the Sustainability Appraisal,
-  the access rights. The Inspector will have all of it.</p>
+  <p><strong>Please don't repeat our arguments.</strong> Oak Glade Management Limited and
+  Cuddington Glade Management Limited are making a joint submission covering the technical and
+  legal case — the housing figures, the Sustainability Appraisal, the access rights. The
+  Inspector will have all of it. You can
+  <a href="Main-Modifications-Representations-draft.pdf">read the draft</a> if you would like to,
+  but please don't copy from it.</p>
   <p>What she will not have is what you know: what you can see, what you hear, how the road
   actually works. That is the one thing nobody can submit on your behalf.</p>
 </div>
@@ -300,10 +303,35 @@ sentences each is plenty.</p>
 <!-- ------------------------------------------------------------ STEP 4 -->
 <div class="step">
 <h2>What you want to happen</h2>
-<p class="hint">The Council requires every response to say what change is needed. Choose the one
-that reflects your view.</p>
+<p class="hint">The Council requires every response to say what change is needed. This is your
+choice, not ours — pick whichever genuinely reflects your view.</p>
+
+<details class="ex">
+  <summary>Which one should I choose?</summary>
+  <div class="bd">
+  <p>There is no right answer, but the one you pick should follow from what you have just
+  written. An Inspector reads the two together, and a response that describes a narrow road and
+  then asks for the whole allocation to be deleted is weaker than one whose request matches its
+  reasoning.</p>
+  <ul>
+    <li><strong>Deleted from the plan</strong> — if you think the site should not be built on
+    at all, and the reasons you have given go to whether it should be allocated.</li>
+    <li><strong>Changed so the problems are addressed</strong> — if your concern is how it
+    would be built rather than whether: the access, the parking, the size, the effect on
+    neighbours. This asks the Inspector to write safeguards into the policy.</li>
+    <li><strong>Evidence properly assessed first</strong> — if your point is that something
+    has not been looked at, and you want it looked at before the allocation is confirmed.</li>
+  </ul>
+  <p>For what it is worth, the two management companies are asking primarily for both
+  allocations to be deleted, and in the alternative for the policies to be changed. You are
+  under no obligation to follow that, and several of the points residents have raised are better
+  served by one of the other two.</p>
+  </div>
+</details>
+
 <label for="remedy">The change I am asking for</label>
 <select id="remedy">
+  <option value="">Please choose…</option>
   <option value="delete">The allocation should be deleted from the plan</option>
   <option value="modify">The allocation should be changed so the problems I describe are addressed</option>
   <option value="assess">The evidence should be properly assessed before the allocation is confirmed</option>
@@ -331,9 +359,12 @@ that reflects your view.</p>
 
 <!-- ------------------------------------------------------------ STEP 6 -->
 <div class="step" id="regstep">
-<h2>Let us know (optional)</h2>
+<h2>Let us know by email (optional)</h2>
 <p>If you tell us you have responded, we know who still needs a nudge — and we can make sure our
 own submission doesn't repeat what you have already said.</p>
+<p><strong>This works by email.</strong> The button below opens a short message in your own mail
+app, already filled in with your name and house number. Nothing is sent until you press send
+yourself, and this page transmits nothing on its own — there is no database behind it.</p>
 
 <label for="rname">Name</label>
 <input type="text" id="rname">
@@ -343,13 +374,13 @@ own submission doesn't repeat what you have already said.</p>
   <input type="checkbox" id="rcopy" style="width:auto;margin-right:.4rem">
   You're welcome to keep a copy of what I wrote
 </label>
-<button id="reg" style="margin-top:.9rem">Tell us I've responded</button>
+<button id="reg" style="margin-top:.9rem">Email us to say I've responded</button>
 <p id="regmsg" class="tiny hide"></p>
 
-<p class="tiny" style="margin-top:1rem"><strong>What we do with this.</strong> Oak Glade
-Management Limited holds it only to track who has responded and to avoid duplicating points in
-our own submission. We do not share it with anyone. We delete it once the Inspector has reported.
-To have it removed sooner, email juliandowning@gmail.com.</p>
+<p class="tiny" style="margin-top:1rem"><strong>What we do with this.</strong> It arrives as an
+ordinary email. Oak Glade Management Limited holds it only to track who has responded and to
+avoid duplicating points in our own submission. We do not share it with anyone, and we delete it
+once the Inspector has reported. To have it removed sooner, email juliandowning@gmail.com.</p>
 </div>
 
 <footer>
@@ -428,7 +459,7 @@ To have it removed sooner, email juliandowning@gmail.com.</p>
     cherryTree: { mm:'MM56', test:'Effective',
       title:'Cherry Tree Lane',
       qs:[
-        ['Your home faces Cherry Tree Lane, where the care home access would be. What is traffic like there now, and at what times?',''],
+        ['The back of your home faces Cherry Tree Lane, off Chertsey Lane, where the care home access would be. What is traffic like there now, and at what times?',''],
         ['What happens at the junction already — parking, visibility, pedestrians, speed?','']
       ]},
     estateRoad: { mm:'both', test:'Effective',
@@ -590,6 +621,33 @@ To have it removed sooner, email juliandowning@gmail.com.</p>
     var byMM = collect();
     var out = [];
 
+    var mms = [];
+    if (byMM.MM56.length) mms.push('MM56');
+    if (byMM.MM57.length) mms.push('MM57');
+
+    out.push('===========================================================');
+    out.push('HOW TO SEND THIS — then delete down to the line below');
+    out.push('===========================================================');
+    out.push('Email to    localplan@epsom-ewell.gov.uk');
+    out.push('Subject     Main Modifications consultation — '
+             + (mms.join(' and ') || 'MM56 and MM57'));
+    out.push('Deadline    23:59 on Monday 14 December 2026');
+    out.push('            Nothing received after that has to be considered.');
+    out.push('');
+    out.push('Or post to  Planning Policy, Place Development,');
+    out.push('            Epsom & Ewell Borough Council, Town Hall,');
+    out.push('            The Parade, Epsom, Surrey KT18 5BY');
+    out.push('');
+    out.push('You can paste this text into the email itself, or attach the');
+    out.push('downloaded file. Either is accepted.');
+    out.push('');
+    out.push('If you want to speak at a hearing, say so in your response AND');
+    out.push('email the Programme Officer, Charlotte Glancy, separately at');
+    out.push('bankssolutionsuk@gmail.com before 14 December. Saying it here');
+    out.push('alone may not be enough.');
+    out.push('===========================================================');
+    out.push('');
+    out.push('');
     out.push('REPRESENTATION ON THE PROPOSED MAIN MODIFICATIONS');
     out.push('Epsom & Ewell Local Plan 2022–2040');
     out.push('');
@@ -626,7 +684,8 @@ To have it removed sooner, email juliandowning@gmail.com.</p>
       });
       out.push('THE CHANGE REQUIRED TO SECURE SOUNDNESS');
       out.push('');
-      out.push(REMEDY[mm][remedy]);
+      out.push(remedy ? REMEDY[mm][remedy]
+        : '[Please say what change you are asking for — go back and choose one.]');
       out.push('');
     });
 
@@ -636,6 +695,9 @@ To have it removed sooner, email juliandowning@gmail.com.</p>
     out.push('-----------------------------------------------------------');
     out.push('This representation is made in my own words and describes my own');
     out.push('experience of living here.');
+    out.push('');
+    out.push('Sent to localplan@epsom-ewell.gov.uk. The consultation closes at');
+    out.push('23:59 on Monday 14 December 2026.');
     return out.join('\n');
   }
 
@@ -704,8 +766,41 @@ To have it removed sooner, email juliandowning@gmail.com.</p>
       return;
     }
     if (!REGISTER_ENDPOINT){
-      msg.textContent = 'Thank you — noted. (Collection is not switched on yet; '
-        + 'please also let Julian know by email.)';
+      // No server behind this page, so the register works by opening a
+      // pre-filled email in the sender's own mail app. Nothing is
+      // transmitted unless they press send themselves.
+      var subj = 'Responded to the Local Plan consultation'
+               + (payload.house ? ' — ' + payload.house : '');
+      var lines = [
+        'I have sent my response to the Main Modifications consultation.',
+        '',
+        'Name: ' + (payload.name || '(not given)'),
+        'House: ' + (payload.house || '(not given)'),
+        'Date: ' + new Date().toLocaleDateString('en-GB',
+                     { day:'numeric', month:'long', year:'numeric' })
+      ];
+      if (payload.sharedCopy && payload.text) {
+        lines.push('', 'A copy of what I wrote follows.', '',
+                   '-----------------------------------------------------------',
+                   payload.text);
+      } else if (payload.sharedCopy) {
+        lines.push('', 'I meant to include a copy, but had not built my response yet.');
+      }
+      var href = 'mailto:juliandowning@gmail.com'
+               + '?subject=' + encodeURIComponent(subj)
+               + '&body=' + encodeURIComponent(lines.join('\n'));
+      // Some mail clients truncate very long links; drop the copy if so.
+      if (href.length > 1900) {
+        href = 'mailto:juliandowning@gmail.com'
+             + '?subject=' + encodeURIComponent(subj)
+             + '&body=' + encodeURIComponent(lines.slice(0, 5).join('\n')
+                 + '\n\nMy response was too long to include here. '
+                 + 'I will attach the downloaded file instead.');
+      }
+      window.location.href = href;
+      msg.textContent = 'Your email app should now open with a message ready to send. '
+        + 'Nothing is sent until you press send. If nothing happened, email '
+        + 'juliandowning@gmail.com and say you have responded.';
       msg.classList.remove('hide');
       return;
     }
