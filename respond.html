@@ -741,7 +741,7 @@ once the Inspector has reported. To have it removed sooner, email juliandowning@
       + '<meta charset="utf-8"><title>Representation</title></head><body>'
       + '<pre style="font-family:Calibri,sans-serif;font-size:11pt;white-space:pre-wrap">'
       + esc + '</pre></body></html>';
-    var blob = new Blob(['﻿', html], { type:'application/msword' });
+    var blob = new Blob(['\uFEFF', html], { type:'application/msword' });
     var a = document.createElement('a');
     var who = ($('ad').value.trim() || 'representation').replace(/[^A-Za-z0-9]+/g,'-');
     a.href = URL.createObjectURL(blob);
